@@ -10,6 +10,7 @@ import os
 # Definir el texto del encabezado y del pie de página
 texto_encabezado = "SISTEM INTEGRATION TEST"
 ruta_destino = r'C:\Zpython\test'  
+ruta_capturas = r"C:\Zpython\test\capturas"
 archivo_lectura = os.path.join(ruta_destino, 'test_case.xlsx')
 
 # Verificar si la ruta de destino existe, y si no, crearla
@@ -34,7 +35,7 @@ for idx, row in enumerate(sheet.iter_rows(min_row=2, values_only=True), start=1)
     # Obtener ID y nombre del caso de prueba
     id_caso = str(row[0])
     nombre_caso = str(row[1])
-    ruta_carpeta_imagenes = os.path.join(ruta_destino, 'test_case', str(row[0]))  # Construir la ruta de la carpeta de imágenes
+    ruta_carpeta_imagenes = os.path.join(ruta_capturas, str(row[0]))  # Construir la ruta de la carpeta de imágenes
 
     # Verificar si la carpeta de imágenes existe. Si no existe, crearla.
     if not os.path.exists(ruta_carpeta_imagenes):
