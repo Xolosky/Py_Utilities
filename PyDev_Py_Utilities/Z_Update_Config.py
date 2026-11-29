@@ -1,5 +1,6 @@
 import pandas as pd
 import os
+import sys
 
 def eliminar_saltos_de_linea(texto):
     # Verificar si el valor es nulo
@@ -40,8 +41,9 @@ def excel_a_txt(archivo_excel, carpeta_destino):
         print(f"Guardando como archivo de texto: {nombre_archivo_txt}")
 
 if __name__ == "__main__":
-    archivo_excel = r"C:\Users\s.arevalo.munoz\OneDrive - Accenture\Anglo American\Journal Control Remediarion\JEO\SIT\JEO_BACKUP_QP8_Custom Configurations Tables.xlsx"
-    carpeta_destino = r"C:\Zpython\Load_Config"
+    if len(sys.argv) != 3:
+        raise SystemExit("Uso: python Z_Update_Config.py <archivo_excel> <carpeta_destino>")
+    archivo_excel, carpeta_destino = sys.argv[1], sys.argv[2]
     
     print("Iniciando proceso de conversión de Excel a TXT...")
     excel_a_txt(archivo_excel, carpeta_destino)

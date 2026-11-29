@@ -1,4 +1,5 @@
 import os
+import sys
 import shutil
 
 def mover_archivos_con_duplicados(origen, destino, borrar_origen=True):
@@ -36,8 +37,9 @@ def mover_archivos_con_duplicados(origen, destino, borrar_origen=True):
                         print(f"Error al encontrar {nombre_archivo}: {e}")
 
 if __name__ == "__main__":
-    carpeta_origen = r"C:\Users\s.arevalo.munoz\OneDrive - Accenture\Pictures\Screenshots\OLD"
-    carpeta_destino = r"C:\Users\s.arevalo.munoz\OneDrive - Accenture\Pictures\Screenshots\OLD2"
+    if len(sys.argv) != 3:
+        raise SystemExit("Uso: python U_delete_duplicates.py <carpeta_origen> <carpeta_destino>")
+    carpeta_origen, carpeta_destino = sys.argv[1], sys.argv[2]
 
     # Establece True para borrar los archivos originales después de moverlos
     mover_archivos_con_duplicados(carpeta_origen, carpeta_destino, borrar_origen=True)
