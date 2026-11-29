@@ -1,7 +1,6 @@
 '''
 Created on 18-04-2024
 
-@author: s.arevalo.munoz
 '''
 
 import json

@@ -1,4 +1,5 @@
 import os
+import sys
 import shutil
 
 def mover_archivos(origen, destino):
@@ -21,7 +22,8 @@ def mover_archivos(origen, destino):
             print(f"Elemento {archivo} no es un archivo, se omite.")
 
 if __name__ == "__main__":
-    carpeta_origen = r"C:\Users\s.arevalo.munoz\OneDrive - Accenture\Pictures\Screenshots"
-    carpeta_destino = r"C:\Users\s.arevalo.munoz\OneDrive - Accenture\Pictures\Screenshots\OLD"
+    if len(sys.argv) != 3:
+        raise SystemExit("Uso: python U_Move_files_in_mass.py <carpeta_origen> <carpeta_destino>")
+    carpeta_origen, carpeta_destino = sys.argv[1], sys.argv[2]
 
     mover_archivos(carpeta_origen, carpeta_destino)

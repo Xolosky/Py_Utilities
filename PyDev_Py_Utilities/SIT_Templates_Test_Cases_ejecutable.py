@@ -116,7 +116,7 @@ for idx, row in enumerate(sheet.iter_rows(min_row=2, values_only=True), start=1)
     run.font.name = 'Calibri'
 
     # Agregar autor y comentario al documento Word
-    doc.core_properties.author = 'Arevalo Munoz, S.'
+    doc.core_properties.author = os.getenv('DOC_AUTHOR', '')
     doc.core_properties.comments = 'JEO Project'
     
     # Guardar el documento Word con el nombre del caso de prueba
