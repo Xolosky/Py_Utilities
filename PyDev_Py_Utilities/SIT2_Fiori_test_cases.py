@@ -1,7 +1,6 @@
 '''
 Created on 17-04-2024
 
-@author: s.arevalo.munoz
 '''
 from docx import Document
 from docx.shared import Pt, RGBColor
